@@ -25,9 +25,11 @@ sent to the address in the `_smtp._tls` record.
 
 The policy ran in `mode: testing` from 2026-12-03. The `enforce` policy was published on
 2026-12-05, after both hosts were checked directly: TLS 1.3 over IPv4 and IPv6, and a valid
-certificate named for each host. It takes effect for senders once the `_mta-sts` id changes. No
-TLS-RPT report had arrived by then, so the move rests on those checks, not on reports. The earlier
-plan was to wait for two weeks of reports with no failures.
+certificate named for each host. Senders that fetch the policy after that get `enforce` at once.
+Senders holding the `testing` copy switch when they see the `_mta-sts` id change, or at the latest
+when their copy expires, a day after they fetched it. No TLS-RPT report had arrived by then, so
+the move rests on those checks, not on reports. The earlier plan was to wait for two weeks of
+reports with no failures.
 
 `max_age` stays at one day. A mistake therefore affects senders for at most a day after it is
 fixed (the policy edited and the `_mta-sts` id changed), and less for senders that re-check the
